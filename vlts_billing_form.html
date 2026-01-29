@@ -1,0 +1,109 @@
+<form id="form_table" role="form">
+    <div class="form-group col-lg-12">
+  		<div class="col-lg-12">
+  			<span id="message"></span>
+  			<input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+  			<input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+  			<input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+  			<input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_print" name="btn_print" value="Print"/>
+  		</div>
+		</div>
+    <input type="hidden" id="id" name="id" />
+    <div class="row">
+      <div class="col-lg-4">
+        <label>Date <span style="color: red;">*</span></label>
+        <input type="date" id="bill_date" name="bill_date" class="form-control" />
+      </div>
+      <div class="col-lg-4">
+        <label>Billing No. </label>
+        <input type="text" id="vlts_invoice_no" name="vlts_invoice_no" class="form-control" placeholder="Auto Gen." readonly="" />
+      </div>  
+      <div class="col-lg-4">
+        <label>Invoice No.<small> (Physical invoice no. if available)</small></label>
+        <input type="text" id="invoice_no" name="invoice_no" class="form-control" />
+      </div>  
+      <div class="col-lg-4">
+        <label>Client <span style="color: red;">*</span></label>
+        <select class="form-control" id="vlts_clients_id" name="vlts_clients_id">
+          <option value=""></option>
+          <?php 
+            $query = "SELECT * FROM vlts_clients ORDER BY name_client";
+            $res = $conn->query($query);
+            while($row = $res->fetch(PDO::FETCH_ASSOC)){
+              echo "<option value='".$row['id']."'>".$row['name_client']. "</option>";
+            }
+          ?>
+        </select>
+      </div>
+      <div class="col-lg-4">
+        <label>Trip Ticket No. <span style="color: red;">*</span></label>
+        <input type="text" id="ref_no" name="ref_no" class="form-control" />
+        <input type="hidden" id="vlts_trip_ticket_id" name="vlts_trip_ticket_id" class="form-control" />
+        <span id="vlts_trip_ticket_id_list"></span>
+      </div>
+      <div class="col-lg-4">
+        <label>Principal</label>
+        <select class="form-control" id="vlts_clients_agent_id" name="vlts_clients_agent_id">
+          <option value=""></option>
+          <?php -
+            $query = "SELECT * FROM vlts_clients_agent ORDER BY name_clients_agent";
+            $res = $conn->query($query);
+            while($row = $res->fetch(PDO::FETCH_ASSOC)){
+              echo "<option value='".$row['id']."'>".$row['name_clients_agent']. "</option>";
+            }
+          ?>
+        </select>
+        <input type="hidden" id="bus_type" name="bus_type" />
+      </div>
+      <div class="col-lg-4">
+        <label>Terms</label>
+        <input type="text" id="terms" name="terms" class="form-control" />
+      </div>
+      <div class="col-lg-4">
+        <label>Due Date</label>
+        <input type="date" id="due_date" name="due_date" class="form-control" />
+      </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-4">
+          <label>Quantity</label>
+          <input type="text" id="qty" name="qty" class="form-control" />
+        </div>
+        <div class="col-lg-4">
+          <label>Unit</label>
+          <input type="text" id="unit" name="unit" class="form-control" />
+        </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-8">
+        <label>Description</label>
+        <textarea id="description" name="description" class='form-control' rows="4"></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-4">
+        <label>Unit Price <span style="color: red;">*</span></label>
+        <input type="number" id="unit_price" name="unit_price" class="form-control" />
+      </div>
+      <div class="col-lg-4">
+        <label>VAT <span style="color: red;">*</span></label>
+        <input type="number" id="vat_amount" name="vat_amount" class="form-control" />
+      </div>
+      <div class="col-lg-4">
+        <label>Amount Due <span style="color: red;">*</span></label>
+        <input type="number" id="amount_due" name="amount_due" class="form-control" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-4" style="padding-top: 10px;">
+        <label>Select Invoice</label>
+        <input type="file" id="files" name="files" class="form-control btn btn-info" />
+        <input type="hidden" id="filename" name="filename" />
+      </div>
+      <div class="col-lg-4" style="padding-top: 10px;">
+        <label>Attached Invoice</label><br/>
+        <span id='uploading'/></div>
+    </div>
+    
+</form>

@@ -1,0 +1,137 @@
+<form id="form_table" role="form">
+    <div class="form-group col-lg-12">
+        <div class="col-lg-12">
+            <span id="message"></span>
+            <input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+        </div>
+    </div>
+    <div class="row">
+        <input type="hidden" id="id" name="id">
+        <div class="col-lg-4">
+            <label>Date <span style="color: red;">*</span></label>
+            <input type="date" id="trans_date" name="trans_date" class="form-control" />
+        </div>
+        <div class="col-lg-4">
+            <label>Location <span style="color: red;">*</span></label>
+            <select class="form-control" id="asset_location_id" name="asset_location_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM asset_location ORDER BY asset_location_name";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['asset_location_name']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Type of Use <span style="color: red;">*</span></label>
+            <select class="form-control" id="use_type" name="use_type">
+                <option value="">-- Select --</option>
+                <option value="Office Use">Office/Department Use</option>
+                <option value="Personal Use">Personal Use</option>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Issued To (Employee)</label>
+            <select class="form-control" id="emp_id" name="emp_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp ORDER BY lname, fname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname'].", ". $row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Issued To (Non-Employee)</label>
+            <input type="text" id="issued_to" name="issued_to" class="form-control" />
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-12"><hr/>
+            <h3>Items</h3><input type="button" id="btn_open_dlg" name="btn_open_dlg" value="Add Item" class="btn btn-success"/>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered" >
+                  <thead style="background-color: #11518c; text-align: center;">
+                     <tr>
+                        <th style="color:#ffffff; width: 150px "></th>
+                        <th style="color:#ffffff; ">ITEM NO.</th>
+                        <th style="color:#ffffff; ">DATE RECEIVED</th>
+                        <th style="color:#ffffff; ">MODEL/BRAND</th>
+                        <th style="color:#ffffff; ">DESCRIPTION</th>
+                        <th style="color:#ffffff; ">ITEM SERIAL NO.</th>
+                        <th style="color:#ffffff; ">VERTEX SERIAL NO.</th>
+                        <th style="color:#ffffff; ">REMARKS</th>
+                      </tr>
+                  </thead>
+                 <tbody id="accountability_item_div"></tbody>
+              </table>
+          </div>
+        <div class="col-lg-12"><hr/></div>
+        <div class="col-lg-4">
+            <label>Issued By</label>
+            <select class="form-control" id="issued_by_id" name="issued_by_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp ORDER BY lname, fname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname'].", ". $row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Received By</label>
+            <input type="text" id="received_by" name="received_by" class="form-control" />
+        </div>
+        <div class="col-lg-8">
+            <label>Remarks</label>
+            <textarea id="remarks" name="remarks" class="form-control"></textarea>
+        </div>
+    </div><!-- form-group -->
+    <hr/>
+</form>
+
+<div class="row">
+    <div id="itemModal" class="modal">
+      <!-- Modal content -->
+      <div class="modal-content">
+            <span class="close">&times;</span>
+            <form id="form_accountability_item" method='post' action='' enctype="multipart/form-data">
+                    <input type="hidden" id="accountability_item_id" name="accountability_item_id" />
+                    <div class="col-lg-12"><h3>Details</h3></div>
+                    <div class="col-lg-12" id="result_item"></div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label>Asset Unit <span style="color: red;">*</span></label>
+                            <input type="text" id="item_search" name="item_search" class="form-control" />
+                            <input type="hidden" id="fixed_asset_item_id" name="fixed_asset_item_id" />
+                            <div class="table-responsive" id="item_list"></div>
+                        </div>
+                        <div class="col-md-12">
+                            <label>Date Received</label>
+                            <input type="date" id="date_received" name="date_received" class="form-control" />
+                        </div>
+                        <div class="col-md-12">
+                            <label>Remarks</label>
+                            <input type="text" id="remarks_item" name="remarks_item" class="form-control" />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12"><br/>
+                                <input type="button" id="btn_new_accountability_item" name="btn_new_accountability_item" class="btn btn-info" value="New" />
+                                <input type="button" id="btn_add_accountability_item" name="btn_add_accountability_item" class="btn btn-info" value="Save" />
+                                <input type="button" id="btn_update_accountability_item" name="btn_update_accountability_item" class="btn btn-info" value="Save" />
+                            </div>
+                        </div>
+                    </div>
+            </form>
+      </div>
+    </div>
+  </div>

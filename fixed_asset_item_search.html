@@ -1,0 +1,51 @@
+<form id="form_search" class="form-horizontal">
+    <div class="input-group">
+      <div class="col-lg-3">
+        <input type="text" id="asset_code_search" name="asset_code_search" class = "form-control" placeholder="Code" />		
+      </div>
+      <div class="col-lg-3">
+        <input type="text" id="asset_name_search" name="asset_name_search" class = "form-control" placeholder="Name" />		
+      </div>
+      <div class="col-lg-3">
+        <input type="text" id="serial_no_search" name="serial_no_search" class = "form-control" placeholder="Serial No." />		
+      </div>
+      <div class="col-lg-3">
+        <select class="form-control" id="fixed_asset_cat_id_search" name="fixed_asset_cat_id_search">
+          <option value="">- Select Asset Category -</option>
+          <?php 
+            $query = "SELECT * FROM fixed_asset_cat  ORDER BY fixed_asset_cat_name";
+            $res = $conn->query($query);
+            while($row = $res->fetch(PDO::FETCH_ASSOC)){
+              echo "<option value='".$row['id']."'>".$row['fixed_asset_cat_name']."</option>";
+            }
+          ?>
+        </select>
+      </div>
+      <div class="col-lg-3">
+        <input type="button" id="btn_search" name="btn_search" class = "btn btn-info" value="Search" />		
+        <input type="button" id="btn_new_search" name="btn_new_search" class = "btn btn-info" value="New" />	
+        <input type="hidden" id="rows" name="rows" value="<?php echo ROWS; ?>"/>
+              <input type="hidden" id="offset" name="offset" value="0"/>
+      </div>
+    </div>
+  </form>
+  <!--- START TABLE --->
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered" >
+          <thead style="background-color: #11518c; text-align: center;">
+             <tr>
+                <th style="color:#ffffff; width: 150px "></th>
+                <th style="color:#ffffff; ">CODE</th>
+                <th style="color:#ffffff; ">NAME</th>
+                <th style="color:#ffffff; ">SERIAL NO.</th>
+                <th style="color:#ffffff; ">CATEGORY</th>
+                <th style="color:#ffffff; ">BRAND</th>
+                <th style="color:#ffffff; ">MODEL</th>
+                <th style="color:#ffffff; ">BUSINESS UNIT</th>
+                <th style="color:#ffffff; ">CURRENT LOCATION</th>
+              </tr>
+          </thead>
+         <tbody id="div_result"></tbody>
+      </table>
+  </div>
+  <!--- END TABLE ---->

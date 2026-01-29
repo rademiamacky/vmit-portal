@@ -1,0 +1,147 @@
+<form id="form_table" role="form">
+    <div class="col-lg-12 alert alert-warning">NOTE: 
+        <ul>
+            <li>"Effectivity Date From" and "Effectivity Date To" refer to the payroll dates during which the loan application will be reflected</li>
+            <li>Payment Terms are equivalent to the number of times the loan will be settled. For example, 2 payment terms means the loan is payable depending on the chosen frequency.</li>
+            <li>Frequency refers to the payroll cut-off at which your loan will be deducted. For example, if you choose 'Every First Half', your loan will only be deducted on the 15th day of the payroll.</li>
+        </ul></div>
+    <div class="form-group col-lg-12">
+        <div class="col-lg-12">
+            <span id="message"></span>
+            <input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+        </div>
+    </div>
+    <div class="row">
+        <input type="hidden" id="id" name="id">
+        <div class="col-lg-4">
+            <label>Reference No. <span style="color: red;">*</span></label>
+            <input type="text" id="ref_no" name="ref_no" class="form-control" placeholder ='Auto Generated' readonly />
+        </div>
+        <div class="col-lg-4">
+            <label>Trans. Date<span style="color: red;">*</span></label>
+            <input type="date" id="trans_date" name="trans_date" class="form-control" />
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Employee Name <span style="color: red;">*</span></label>
+            <input type="text" id="emp_lname" name="emp_lname" class="form-control" placeholder ='Enter last name' />
+            <input type="hidden" id="emp_id" name="emp_id" class="form-control" />
+            <span id="emp_list"></span>
+        </div>
+             
+        <div class="col-lg-4">
+            <label>Loan Type <span style="color: red;">*</span></label>
+            <select class="form-control" id="loan_type_id" name="loan_type_id">
+                <option value="">-- Loan Type --</option>
+                <?php 
+                    $query = "SELECT * FROM loan_type ORDER BY name_loan_type";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['name_loan_type']."</option>";
+                    }
+                ?>
+            </select>
+        </div>  
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Effectivity Date From<span style="color: red;">*</span></label>
+            <input type="date" id="effective_date_from" name="effective_date_from" class="form-control" />
+        </div>
+        <div class="col-lg-4">
+            <label>Effectivity Date To<span style="color: red;">*</span></label>
+            <input type="date" id="effective_date_to" name="effective_date_to" class="form-control" />
+        </div>    
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Loan Amount<span style="color: red;">*</span></label>
+            <input type="number" id="ded_amount" name="ded_amount" class="form-control" />
+            <input type="hidden" id="ded_amort" name="ded_amort" class="form-control" />
+        </div> 
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Payment Terms<span style="color: red;">*</span></label>
+            <input type="number" id="pay_terms" name="pay_terms" class="form-control" />
+        </div>
+        <div class="col-lg-4">
+            <label>Frequency<span style="color: red;">*</span></label>
+            <select class="form-control" id="freq" name="freq">
+                <option value=""></option>
+                <option value="1">Every First Half</option>
+                <option value="2">Every Second Half</option>
+                <option value="3">Every Cut-off</option>
+                
+            </select>
+        </div>
+        
+        <div class="row"></div>
+        <div class="col-lg-8">
+            <label>Reason <span style="color: red;">*</span></label>
+            <textarea id="remarks" name="remarks" rows="5" class="form-control"></textarea>
+        </div>
+        <div class="col-lg-12"><hr/><h3>Approval Details</h3></div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Approver #1</label>
+            <select class="form-control" id="approved_by_id" name="approved_by_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp WHERE post_id IN (SELECT DISTINCT approver_post_id FROM post) ORDER BY lname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname']. ", ".$row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Date Approve</label>
+            <input type="date" id="date_app" name="date_app" class="form-control" />
+            <input type="hidden" id="approved" name="approved"  />
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Approver #2</label>
+            <select class="form-control" id="approved_by_id2" name="approved_by_id2">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp WHERE post_id IN (SELECT DISTINCT approver_post_id FROM post) ORDER BY lname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname']. ", ".$row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Date Approve</label>
+            <input type="date" id="date_app2" name="date_app2" class="form-control" />
+            <input type="hidden" id="approved2" name="approved2"  />
+        </div>
+        <div class="col-lg-12"><hr/><h3>Rejection Details</h3></div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Rejected By</label>
+            <select class="form-control" id="reject_by_id" name="reject_by_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp WHERE post_id IN (SELECT DISTINCT approver_post_id FROM post) ORDER BY lname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname']. ", ".$row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Reject Reason</label>
+            <textarea id="reject_reason" name="reject_reason" class="form-control"></textarea>
+            <input type="hidden" id="reject" name="reject"  />
+        </div>
+    </div><!-- form-group -->
+    
+    <hr/>
+</form>

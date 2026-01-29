@@ -1,0 +1,56 @@
+<form id="form_table" role="form">
+    <div class="form-group col-lg-12">
+    <div class="col-lg-12">
+        <span id="message"></span>
+        <input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+    </div>
+    
+    </div>
+    <div class="row">
+            <input type="hidden" id="id" name="id">
+            <div class="col-lg-4">
+                    <label>Code <span style="color: red;">*</span></label>
+                    <input type="text" id="code_ot_type" name="code_ot_type" class="form-control" />
+            </div>
+            <div class="col-lg-4">
+                    <label>Overtime Name <span style="color: red;">*</span></label>
+                    <input type="text" id="name_ot_type" name="name_ot_type" class="form-control" />
+            </div>  
+            <div class="col-lg-4">
+                    <label>Rate <span style="color: red;">*</span></label>
+                    <input type="number" id="rate_ot" name="rate_ot" min= "0" class="form-control" />
+            </div>   
+            <div class="row"></div> 
+            <div class="col-lg-12"><hr/></div>
+            <div class="col-lg-4">
+                <label><input type="radio" id="rad_reg_ot" name="day_type" /> Regular OT </label>
+                <input type="hidden" id="reg_ot" name="reg_ot" />
+            </div>  
+            <div class="row"></div> 
+            <div class="col-lg-4">
+                <label><input type="radio" id="rad_res_day" name="day_type" /> Rest Day</label>
+                <input type="hidden" id="res_day" name="res_day" />
+            </div>  
+            <div class="row"></div> 
+            <div class="col-lg-4">
+                <label><input type="radio" id="rad_reg_hol" name="day_type" /> Regular Holiday</label>
+                <input type="hidden" id="reg_hol" name="reg_hol" />
+            </div>
+            <div class="row"></div> 
+            <div class="col-lg-4">
+                <label><input type="radio" id="rad_spc_hol" name="day_type" /> Special Holiday</label>
+                <input type="hidden" id="spc_hol" name="spc_hol" />
+            </div>   
+            <div class="row"></div> 
+            <div class="col-lg-4">
+                <label><input type="radio" id="rad_dbl_hol" name="day_type" /> Double Holiday</label>
+                <input type="hidden" id="dbl_hol" name="dbl_hol" />
+            </div>   
+             
+    </div><!-- form-group -->
+    
+    <hr/>
+</form>

@@ -1,0 +1,30 @@
+[07-Feb-2015 14:12:54 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/tile.php on line 74
+[07-Feb-2015 14:12:57 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/MagicSquareExample.php on line 76
+[07-Feb-2015 14:13:05 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/polyfit.php on line 46
+[07-Feb-2015 21:37:43 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/LagrangeInterpolation2.php on line 40
+[07-Feb-2015 21:38:00 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/LagrangeInterpolation.php on line 39
+[07-Feb-2015 21:38:15 Asia/Manila] PHP Notice:  Undefined index: decomposition in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 168
+[07-Feb-2015 21:42:04 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 97
+[07-Feb-2015 21:42:20 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 82
+[07-Feb-2015 21:42:36 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 112
+[07-Feb-2015 21:42:52 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 52
+[07-Feb-2015 21:43:07 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 67
+[08-Feb-2015 02:48:43 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 97
+[10-Mar-2016 05:24:45 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/tile.php on line 74
+[10-Mar-2016 05:25:22 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/MagicSquareExample.php on line 76
+[10-Mar-2016 05:26:59 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/polyfit.php on line 46
+[10-Mar-2016 05:28:17 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/LagrangeInterpolation2.php on line 40
+[10-Mar-2016 05:28:33 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/LagrangeInterpolation.php on line 39
+[10-Mar-2016 05:29:09 Asia/Manila] PHP Notice:  Undefined index: decomposition in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 168
+[10-Mar-2016 05:30:59 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 112
+[10-Mar-2016 05:31:33 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 97
+[10-Mar-2016 05:32:04 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 82
+[10-Mar-2016 05:32:41 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 52
+[10-Mar-2016 05:33:12 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 67
+[10-Mar-2016 05:33:50 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/benchmark.php on line 97
+[10-Mar-2016 13:15:05 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/tile.php on line 74
+[10-Mar-2016 19:21:54 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/tile.php on line 74
+[11-Mar-2016 02:37:52 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/polyfit.php on line 46
+[11-Mar-2016 02:38:30 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/LagrangeInterpolation2.php on line 40
+[11-Mar-2016 02:38:52 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/LagrangeInterpolation.php on line 39
+[11-Mar-2016 08:58:23 Asia/Manila] PHP Fatal error:  Class 'Matrix' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Shared/JAMA/examples/tile.php on line 74

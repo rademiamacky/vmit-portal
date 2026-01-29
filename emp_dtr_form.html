@@ -1,0 +1,79 @@
+<form id="form_table" role="form">
+    <div class="col-lg-12 alert alert-warning">
+        <ul>
+            <li>Employee Shift is required. Make sure that you have already tagged the employee's appropriate shift.</li>
+            <li>Late hours and undertime hours are automatically computed, but they will be disregarded if the employee's shift is flexible, as long as he/she has rendered the mandatory hours.</li>
+        </ul>
+    </div>
+    <div class="form-group col-lg-12">
+    <div class="col-lg-12">
+        <span id="message"></span>
+        <input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+    </div>
+    
+    </div>
+    <div class="row">
+        <input type="hidden" id="id" name="id">
+        
+        <div class="col-lg-4">
+            <label>Employee Name <span style="color: red;">*</span></label>
+            <input type="text" id="emp_lname" name="emp_lname" class="form-control" placeholder ='Enter last name' />
+            <input type="hidden" id="emp_id" name="emp_id" class="form-control" />
+            <span id="emp_list"></span>
+        </div>
+        <div class="col-lg-4">
+            <label>Transaction Date <span style="color: red;">*</span></label>
+            <input type="date" id="dtr_date" name="dtr_date" class="form-control"  value="<?php echo date('Y-m-d'); ?>" />
+        </div>
+        
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Time In <span style="color: red;">*</span></label>
+            <input type="time" id="am_in" name="am_in" class="form-control" />
+        </div> 
+        <div class="col-lg-4">
+            <label>Time Out</label>
+            <input type="time" id="pm_out" name="pm_out" class="form-control" />
+        </div>   
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Location</label>
+            <input type="text" id="location_log" name="location_log" class="form-control" />
+        </div> 
+        <div class="row"></div>
+        <div class="col-lg-4" style="padding-top: 10px;">
+            <label>Upload Time In Imagefile (if any)</label>
+            <input type="file" id="files" name="files" class="form-control btn btn-info" />
+            <input type="hidden" id="filename" name="filename" />
+        </div>  
+        <div class="col-lg-4" style="padding-top: 10px;">
+            <span id='uploading'></span>
+        </div>
+        <div class="col-lg-4" style="padding-top: 10px;">
+            <br/>
+            <a id='delete' name="delete" href="#" onclick="delete_file()">Delete File</a>
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4" style="padding-top: 10px;">
+            <label>Upload Time Out Imagefile (if any)</label>
+            <input type="file" id="files2" name="files2" class="form-control btn btn-info" />
+            <input type="hidden" id="filename2" name="filename2" />
+        </div>  
+        <div class="col-lg-4" style="padding-top: 10px;">
+            <span id='uploading2'></span>
+        </div>
+        <div class="col-lg-4" style="padding-top: 10px;">
+            <br/>
+            <a id='delete2' name="delete2" href="#" onclick="delete_file2()">Delete File</a>
+        </div>
+        <div class="col-lg-12" style="padding-top: 10px;">
+            Note: Accepted file formats can be one of the following : docs, pdf, excel, image files</div>
+        
+        
+    </div><!-- form-group -->
+    
+    <hr/>
+</form>

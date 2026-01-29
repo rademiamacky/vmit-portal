@@ -1,0 +1,371 @@
+<form id="form_table" role="form">
+        <div class="form-group col-lg-12">
+                <div class="col-lg-12">
+                        <span id="message"></span>
+                        <input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+                        <input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+                        <input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+                        <input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+                </div>
+        </div>
+        <div class="row">
+                <input type="hidden" id="id" name="id">
+                <div class="col-lg-4">
+                        <label>Code <span style="color: red;">*</span></label>
+                        <input type="text" id="asset_code" name="asset_code" class="form-control" placeholder="Auto Generated" readonly/>
+                </div>
+                <div class="col-lg-4">
+                        <label>Name <span style="color: red;">*</span></label>
+                        <input type="text" id="asset_name" name="asset_name" class="form-control" />
+                </div>       
+                <div class="col-lg-4">
+                        <label>Serial No.</label>
+                        <input type="text" id="serial_no" name="serial_no" class="form-control" />
+                </div>
+                <div class="col-lg-4">
+                        <label>Asset Category <span class="required">*</span></label>
+                        <select class="form-control" id="fixed_asset_cat_id" name="fixed_asset_cat_id">
+                                <option value="">-- Select --</option>
+                                <?php 
+                                        $query = "SELECT * FROM fixed_asset_cat ORDER BY fixed_asset_cat_name";
+                                        $res = $conn->query($query);
+                                        while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                                                echo "<option value='".$row['id']."'>".$row['fixed_asset_cat_name']."</option>";
+                                        }
+                                ?>
+                        </select>
+                </div>
+                <div class="col-lg-4">
+                        <label>Acquisition Date</label>
+                        <input type="date" id="acquisition_date" name="acquisition_date" class="form-control" />
+                </div>
+                <div class="col-lg-4">
+                        <label>Purchase Cost</label>
+                        <input type="number" id="purchase_cost" name="purchase_cost" class="form-control" />
+                </div>
+                <div class="col-lg-4">
+                        <label>Brand <span style="color: red;">*</span></label>
+                        <input type="text" id="brand" name="brand" class="form-control" />
+                </div>
+                <div class="col-lg-4">
+                        <label>Model <span style="color: red;">*</span></label>
+                        <input type="text" id="model" name="model" class="form-control" />
+                </div>       
+                <div class="col-lg-4">
+                        <label>Color</label>
+                        <input type="text" id="color" name="color" class="form-control" />
+                </div>
+                <div class="col-lg-4">
+                        <label>Useful Life Years</label>
+                        <input type="number" id="useful_life_years" name="useful_life_years" class="form-control" />
+                </div>
+                <div class="col-lg-4">
+                        <label>Vendor</label>
+                        <select class="form-control" id="vendor_id" name="vendor_id">
+                                <option value="">-- Select --</option>
+                                <?php 
+                                        $query = "SELECT * FROM supplier WHERE vendor = 'Y' ORDER BY name_supplier";
+                                        $res = $conn->query($query);
+                                        while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                                                echo "<option value='".$row['id']."'>".$row['name_supplier']."</option>";
+                                        }
+                                ?>
+                        </select>
+                </div>      
+                <div class="col-lg-4">
+                        <label>Business Unit <span style="color: red;">*</span></label>
+                        <select class="form-control" id="subsidiary_id" name="subsidiary_id">
+                                <option value="">-- Select --</option>
+                                <?php 
+                                        $query = "SELECT * FROM subsidiary ORDER BY name_subsidiary";
+                                        $res = $conn->query($query);
+                                        while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                                                echo "<option value='".$row['id']."'>".$row['name_subsidiary']."</option>";
+                                        }
+                                ?>
+                        </select>
+                </div>
+                <div class="col-lg-4">
+                        <label>Location</label>
+                        <select class="form-control" id="asset_location_id" name="asset_location_id">
+                                <option value="">-- Select --</option>
+                                <?php 
+                                        $query = "SELECT * FROM asset_location ORDER BY asset_location_name";
+                                        $res = $conn->query($query);
+                                        while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                                                echo "<option value='".$row['id']."'>".$row['asset_location_name']."</option>";
+                                        }
+                                ?>
+                        </select>
+                </div>
+                <div class="col-lg-4">
+                        <label>Account To (Employee)</label>
+                        <select class="form-control" id="employee_id" name="employee_id">
+                                <option value="">-- Select --</option>
+                                <?php 
+                                        $query = "SELECT * FROM emp ORDER BY lname, fname";
+                                        $res = $conn->query($query);
+                                        while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                                                echo "<option value='".$row['id']."'>".$row['lname'].", " . $row['fname']."</option>";
+                                        }
+                                ?>
+                        </select>
+                </div>
+                <div class="col-lg-4">
+                        <label>Account To (Non-Employee)</label>
+                        <input type="text" id="account_to" name="account_to" class="form-control" />
+                </div>
+                <div class="col-lg-12"><hr/></div>
+                <div class="accordion" id="accordionExample">
+                        <div class="accordion-item">
+                          <h2 class="accordion-header" id="headingOne" style="background-color: #0fa7fa;">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                <b>Fill the details below if Asset Unit is a vehicle:</b>
+                            </button>
+                          </h2>
+                          <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                            <div class="accordion-body row">
+                                <div class="col-lg-4">
+                                        <label>Plate No.</label>
+                                        <input type="text" id="plate_no" name="plate_no" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Owner Name/Deed of Sale Name</label>
+                                        <input type="text" id="owner_name" name="owner_name" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Original Owner Name</label>
+                                        <input type="text" id="orig_owner_name" name="orig_owner_name" class="form-control" />
+                                </div>
+                                <div class="col-lg-8">
+                                        <label>Address declared in C.R.</label>
+                                        <input type="text" id="cr_address" name="cr_address" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Series</label>
+                                        <input type="text" id="series" name="series" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Year Model</label>
+                                        <select class="form-control" id="year_model" name="year_model">
+                                                <option value="">-- Select --</option>
+                                                <?php 
+                                                        $start_year = 1990;
+                                                        while($start_year <= date("Y")){
+                                                                echo "<option value='".$start_year."'>".$start_year."</option>";
+                                                                $start_year++;
+                                                        }
+                                                ?>
+                                        </select>
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Motor No. / Engine No.</label>
+                                        <input type="text" id="engine_no" name="engine_no" class="form-control" />
+                                </div>
+                                <div class="row"></div>
+                                <div class="col-lg-3">
+                                        <label>PPAI - Name</label>
+                                        <input type="text" id="pass_insured_name" name="pass_insured_name" class="form-control" />
+                                </div>
+                                <div class="col-lg-3">
+                                        <label>PPAI - Period From</label>
+                                        <input type="text" id="pass_insured_from" name="pass_insured_from" class="form-control" />
+                                </div>
+                                <div class="col-lg-3">
+                                        <label>PPAI - Period To</label>
+                                        <input type="text" id="pass_insured_to" name="pass_insured_to" class="form-control" />
+                                </div>
+                                <div class="col-lg-3">
+                                        <label>PPAI Cost</label>
+                                        <input type="text" id="pass_insured_cost" name="pass_insured_cost" class="form-control" />
+                                </div>
+                                <div class="col-lg-3">
+                                        <label>Comprehensive Insurance Name</label>
+                                        <input type="text" id="compre_insured_name" name="compre_insured_name" class="form-control" />
+                                </div>
+                                <div class="col-lg-3">
+                                        <label>Comprehensive Insurance - Period From</label>
+                                        <input type="text" id="compre_insured_from" name="compre_insured_from" class="form-control" />
+                                </div>
+                                <div class="col-lg-3">
+                                        <label>Comprehensive Insurance - Period To</label>
+                                        <input type="text" id="compre_insured_to" name="compre_insured_to" class="form-control" />
+                                </div>
+                                <div class="col-lg-3">
+                                        <label>Comprehensive Insurance Cost</label>
+                                        <input type="text" id="compre_insured_cost" name="compre_insured_cost" class="form-control" />
+                                </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="accordion-item">
+                          <h2 class="accordion-header" id="headingTwo" style="background-color: #0fa7fa;">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                <b>Fill the details below if Asset Unit is a boat:</b>
+                            </button>
+                          </h2>
+                          <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                            <div class="accordion-body row">
+                                <div class="col-lg-4">
+                                        <label>Official No.</label>
+                                        <input type="text" id="official_no_boat" name="official_no_boat" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Owner Name</label>
+                                        <input type="text" id="owner_name_boat" name="owner_name_boat" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Original Owner Name</label>
+                                        <input type="text" id="orig_owner_name_boat" name="orig_owner_name_boat" class="form-control" />
+                                </div>
+                                <div class="col-lg-8">
+                                        <label>Address</label>
+                                        <input type="text" id="address_boat" name="address_boat" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Type of Recreational Boat</label>
+                                        <input type="text" id="type_boat" name="type_boat" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Hull Material</label>
+                                        <input type="text" id="hull_material" name="hull_material" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Place Built</label>
+                                        <input type="text" id="place_built" name="place_built" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Year Built</label>
+                                        <select class="form-control" id="year_built" name="year_built">
+                                                <option value="">-- Select --</option>
+                                                <?php 
+                                                        $start_year = 1990;
+                                                        while($start_year <= date("Y")){
+                                                                echo "<option value='".$start_year."'>".$start_year."</option>";
+                                                                $start_year++;
+                                                        }
+                                                ?>
+                                        </select>
+                                       
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Length (Meter)</label>
+                                        <input type="text" id="length_mtr" name="length_mtr" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Breadth (Meter)</label>
+                                        <input type="text" id="breadth_mtr" name="breadth_mtr" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Depth (Meter)</label>
+                                        <input type="text" id="depth_mtr" name="depth_mtr" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>No. of Engines</label>
+                                        <input type="number" id="engine_cnt" name="engine_cnt" class="form-control" />
+                                </div>
+                                <div class="col-lg-4">
+                                        <label>Kilowatts</label>
+                                        <input type="text" id="kw_cnt" name="kw_cnt" class="form-control" />
+                                </div>
+                            </div>
+                          </div>
+                        </div>
+                </div>
+                <div class="col-lg-12"><hr/><h3>Images</h3></div>
+                <div class="col-lg-12" style="padding-top: 10px;display: flex;">
+                        <label style="padding:5px;">Browse Image File &nbsp;&nbsp;</label>
+                        <input type="file" id="files" name="files[]" class="btn btn-info" style="padding:5px;" multiple accept="image/*" />
+                        <i style="padding:5px;">&nbsp;&nbsp;(Note: Locate image file to upload)</i>&nbsp;&nbsp;
+                        <span id="loading"><img src="./assets/images/loading.gif" style="width:50px" /></span>
+                </div>
+                
+                <div class="col-lg-12 table-responsive" id="fixed_asset_item_images_div"></div>
+                <div class="col-lg-12"><hr/><h3>Related Documents</h3><input type='button' id="btn_open_docs" name="btn_open_docs" class="btn btn-success" value="Add New Document" /></div>
+                <div class="col-lg-12 table-responsive" id="fixed_asset_item_docs_div"></div>
+                <div class="col-lg-12"><hr/></div>
+                <div class="col-lg-6">
+                        <label>Remarks</label>
+                        <textarea id="remarks" name="remarks" class="form-control"></textarea>
+                </div>
+    </div><!-- form-group -->
+    <hr/>
+</form>
+<div class="row">
+        <div id="docsModal" class="modal">
+          <!-- Modal content -->
+          <div class="modal-content">
+                <span class="close">&times;</span>
+                <form id="form_item_docs" method='post' action='' enctype="multipart/form-data">
+                        <input type="hidden" id="fixed_asset_item_docs_id" name="fixed_asset_item_docs_id" />
+                        <div class="col-lg-12"><h3>Document Details</h3></div>
+                        <div class="col-lg-12" id="result_docs"></div>
+                        <div class="row">
+                                <div class="col-md-12">
+                                        <label>Document Type <span style="color: red;">*</span></label>
+                                        <select id="asset_docs_idx" name="asset_docs_idx" class="form-control">
+                                                <option value="">- Select -</option>
+                                                <?php 
+                                                  $query = "SELECT * FROM asset_docs  ORDER BY asset_docs_name";
+                                                  $res = $conn->query($query);
+                                                  while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                                                    echo "<option value='".$row['id']."'>".$row['asset_docs_name']."</option>";
+                                                  }
+                                                ?>
+                                        </select>
+                                </div>
+                                <div class="col-lg-6">
+                                        <label>As of</label>
+                                        <input type="date" id="docs_as_of" name="docs_as_of" class="form-control" />
+                                </div>
+                                <div class="col-lg-6">
+                                        <label>Expiration Date</label>
+                                        <input type="date" id="docs_expire" name="docs_expire" class="form-control" />
+                                </div>
+                                <div class="col-lg-12">
+                                        <label>Renewal Type</label>
+                                        <select class="form-control" id="renew_type" name="renew_type">
+                                                <option value="">-- Select --</option>
+                                                <option value="Yearly">Yearly</option>
+                                                <option value="Every 6 Months">Every 6 Months</option>
+                                                <option value="Quarterly">Quarterly</option>
+                                                <option value="Not Applicable">Not Applicable</option>
+                                        </select>
+                                </div>
+                                
+                                <div class="row">
+                                        <div class="col-md-12"><br/>
+                                        <input type="button" id="btn_new_fixed_asset_item_docs" name="btn_new_fixed_asset_item_docs" class="btn btn-info" value="New" />
+                                        <input type="button" id="btn_add_fixed_asset_item_docs" name="btn_add_fixed_asset_item_docs" class="btn btn-info" value="Save" />
+                                        <input type="button" id="btn_update_fixed_asset_item_docs" name="btn_update_fixed_asset_item_docs" class="btn btn-info" value="Save" />
+                                        <input type="button" id="btn_delete_fixed_asset_item_docs" name="btn_delete_fixed_asset_item_docs" class="btn btn-danger" value="Delete" />
+                                        </div>
+                                </div>
+                        </div>
+                </form>
+          </div>
+        </div>
+</div>
+<div class="row">
+        <div id="uploadModal" class="modal">
+          <!-- Modal content -->
+          <div class="modal-content">
+                <span class="close2">&times;</span>
+                <form id="form_upload" method='post' action='' enctype="multipart/form-data">
+                        <input type="hidden" id="fixed_asset_item_docs_id2" name="fixed_asset_item_docs_id2" />
+                        <div class="col-lg-12"><h3>Upload Files</h3></div>
+                        <div class="col-lg-12" id="result_docs2"></div>
+                        <div class="row">
+                                <div class="col-lg-12">
+                                        <label style="padding:5px;">Browse Files &nbsp;&nbsp;</label>
+                                        <input type="file" id="files2" name="files2[]" class="btn btn-info" style="padding:5px;" multiple accept=".jpg, .jpeg, .png, .pdf, .doc, .docx, .xls, .xlsx" /><br/>
+                                        <i>&nbsp;&nbsp;Note: Accepted file types are the following: .docx, .doc, .jpg, .png, .xls, .xlsx, and .pdf</i>&nbsp;&nbsp;
+                                        <span id="loading2"><img src="./assets/images/loading.gif" style="width:50px" /></span>
+                                </div>        
+                                
+                        
+                        </div>
+                </form>
+          </div>
+        </div>
+</div>

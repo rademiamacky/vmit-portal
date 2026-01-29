@@ -1,0 +1,5 @@
+[07-Feb-2015 13:55:21 Asia/Manila] PHP Fatal error:  Class 'PHPExcel_Settings' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Chart/Renderer/jpgraph.php on line 30
+[10-Mar-2016 05:20:04 Asia/Manila] PHP Fatal error:  Class 'PHPExcel_Settings' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Chart/Renderer/jpgraph.php on line 30
+[10-Mar-2016 13:18:01 Asia/Manila] PHP Fatal error:  Class 'PHPExcel_Settings' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Chart/Renderer/jpgraph.php on line 30
+[10-Mar-2016 19:24:35 Asia/Manila] PHP Fatal error:  Class 'PHPExcel_Settings' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Chart/Renderer/jpgraph.php on line 30
+[11-Mar-2016 00:48:28 Asia/Manila] PHP Fatal error:  Class 'PHPExcel_Settings' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Chart/Renderer/jpgraph.php on line 30

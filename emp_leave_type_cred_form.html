@@ -1,0 +1,61 @@
+<form id="form_table" role="form">
+    <div class="form-group col-lg-12">
+    <div class="col-lg-12">
+        <span id="message"></span>
+        <input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+        <input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+    </div>
+    
+    </div>
+<div class="row">
+             <input type="hidden" id="id" name="id">
+             <div class="col-lg-4">
+                    <label>Employee Name <span style="color: red;">*</span></label>
+                    <input type="text" id="emp_lname" name="emp_lname" class="form-control" placeholder ='Enter last name' />
+                    <input type="hidden" id="emp_id" name="emp_id" class="form-control" />
+                    <span id="emp_list"></span>
+             </div>
+             <div class="row"></div>
+             <div class="col-lg-4">
+                    <label>Leave Type <span style="color: red;">*</span></label>
+                    <select class="form-control" id="leave_type_id" name="leave_type_id">
+                        <option value="">-- Leave Type --</option>
+                        <?php 
+                            $query = "SELECT * FROM leave_type ORDER BY name_leave_type";
+                            $res = $conn->query($query);
+                            while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                                echo "<option value='".$row['id']."'>".$row['name_leave_type']."</option>";
+                            }
+                        ?>
+                    </select>
+             </div>  
+             <div class="row"></div>
+             <div class="col-lg-4">
+                    <label>Year <span style="color: red;">*</span></label>
+                    <select class="form-control" id="leave_year" name="leave_year">
+                        <option value="">-- Year --</option>
+                        <?php 
+                            $curr_year = date("Y");
+                            $to_year = date("Y") + 5;
+                            while($curr_year <= $to_year){
+                                echo "<option value='".$curr_year."'>".$curr_year."</option>";
+                                $curr_year++;
+                            }
+                        ?>
+                    </select>
+             </div> 
+             <div class="col-lg-4">
+                    <label>Credit <span style="color: red;">*</span></label>
+                    <input type="number" id="leave_credits" name="leave_credits" min= "0" class="form-control" />
+             </div>     
+            <div class="row"></div>
+            <div class="col-lg-8">
+                <label>Remarks</label>
+                <textarea id="remarks" name="remarks" rows="5" class="form-control"></textarea>
+            </div>
+    </div><!-- form-group -->
+    
+    <hr/>
+</form>

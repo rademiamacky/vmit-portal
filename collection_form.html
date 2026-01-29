@@ -1,0 +1,87 @@
+<form id="form_table" role="form">
+    <div class="form-group col-lg-12">
+		<div class="col-lg-12">
+			<span id="message"></span>
+			<input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+			<input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+			<input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+			<input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+		</div>
+		
+    </div>
+	<div class="row">
+        <input type="hidden" id="id" name="id">
+        <div class="col-lg-3">
+            <label>Collected Date <span style="color: red;">*</span></label>
+            <input type="date" id="collection_date" name="collection_date" class="form-control" />
+        </div>
+        <div class="col-lg-3">
+            <label>O.R Date <span style="color: red;">*</span></label>
+            <input type="date" id="or_date" name="or_date" class="form-control" />
+        </div> 
+        <div class="col-lg-3">
+            <label>O.R No. <span style="color: red;">*</span></label>
+            <input type="text" id="or_no" name="or_no" class="form-control" />
+        </div> 
+        <div class="col-lg-3">
+            <label>Payment Ref. No.</label>
+            <input type="text" id="ref_no" name="ref_no" class="form-control" />
+        </div>       
+        <div class="col-lg-6">
+            <label>Subsidiary <span style="color: red;">*</span></label>
+            <select class="form-control" id="subsidiary_id" name="subsidiary_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM subsidiary ORDER BY name_subsidiary";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['name_subsidiary']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-6">
+            <label>Client <span style="color: red;">*</span></label>
+            <select class="form-control" id="client_id" name="client_id">
+            </select>
+        </div>
+        <div class="col-lg-4"><br/>
+            <input type="text" id="bs_no" name="bs_no" class="form-control" placeholder="Type Invoice No." />
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <span id="billing_item_list"></span>
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-12 table-responsive"><br/>
+            <table class="table table-striped table-bordered" >
+                <thead style="background-color: #11518c; text-align: center;">
+                   <tr>
+                        <th style="color:#ffffff; width: 150px "></th>
+                        <th style="color:#ffffff; ">DATE</th>
+                        <th style="color:#ffffff; ">INVOICE NO.</th>
+                        <th style="color:#ffffff; ">AMOUNT DUE</th>
+                        <th style="color:#ffffff; "></th>
+                    </tr>
+                </thead>
+               <tbody id="collection_item_list"></tbody>
+            </table>
+        </div>
+        <div class="col-lg-4"></div>
+        <div class="col-lg-4" style="text-align: right;font-weight: bold">Total Billed</div>
+        <div class="col-lg-4"><input type="number" id="total_amount" name="total_amount" class="form-control" style="text-align: right;" /></div>
+        <div class="col-lg-4"></div>
+        <div class="col-lg-4" style="text-align: right;font-weight: bold">Witholding Tax</div>
+        <div class="col-lg-4"><input type="number" id="tax_amount" name="tax_amount" class="form-control" style="text-align: right;" /></div>
+        <div class="col-lg-4"></div>
+        <div class="col-lg-4" style="text-align: right;font-weight: bold">Collected Amount</div>
+        <div class="col-lg-4"><input type="number" id="collected_amount" name="collected_amount" class="form-control" style="text-align: right;" /></div>
+        <div class="col-lg-6">
+            <label>Remarks</label>
+            <textarea id="remarks" name="remarks" cols="10" rows="5" class="form-control"></textarea>
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-6" id="encoded_by" style="color: green; padding: 10px;"></div>
+    </div>
+    <hr/>
+</form>

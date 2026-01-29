@@ -1,0 +1,4 @@
+[07-Feb-2015 13:54:22 Asia/Manila] PHP Fatal error:  Interface 'PHPExcel_IComparable' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Worksheet/Drawing/Shadow.php on line 37
+[18-May-2015 22:24:38 Asia/Manila] PHP Fatal error:  Interface 'PHPExcel_IComparable' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Worksheet/Drawing/Shadow.php on line 37
+[08-Aug-2016 18:44:48 Asia/Manila] PHP Fatal error:  Interface 'PHPExcel_IComparable' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Worksheet/Drawing/Shadow.php on line 37
+[09-Aug-2016 16:14:05 Asia/Manila] PHP Fatal error:  Interface 'PHPExcel_IComparable' not found in /home/jetusbiz/public_html/php/Classes/PHPExcel/Worksheet/Drawing/Shadow.php on line 37

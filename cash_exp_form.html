@@ -1,0 +1,193 @@
+<form id="form_table" role="form">
+    <div class="form-group col-lg-12">
+		<div class="col-lg-12">
+			<span id="message"></span>
+			<input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+			<input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+			<input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+			<input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+		</div>
+	</div>
+	<div class="row">
+        <input type="hidden" id="id" name="id">
+        <div class="col-lg-4">
+            <label>Date <span style="color: red;">*</span></label>
+            <input type="date" id="date_trans" name="date_trans" class="form-control" />
+        </div>
+        <div class="col-lg-4">
+            <label>Ref. No. <span style="color: red;">*</span></label>
+            <input type="text" id="ref_no" name="ref_no" class="form-control" readonly placeholder="Auto Gen" />
+        </div>  
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Supplier</label>
+            <select id="supplier_id" name="supplier_id" class="form-control">
+                <option value=""></option>
+                <?php
+                    $query = "SELECT * FROM supplier WHERE subsidiary_id = '".$_SESSION['subsidiary_id']."' ORDER BY name_supplier";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['name_supplier']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Payee (If non-supplier)</label>
+            <input type="text" id="payee" name="payee" class="form-control" />
+        </div> 
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Account Type <span style="color: red;">*</span></label>
+            <select id="account_id" name="account_id" class="form-control">
+                <option value=""></option>
+                <?php 
+                  $query = "SELECT * FROM account ORDER BY account_name";
+                  $res = $conn->query($query);
+                  while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                    echo "<option value='".$row['id']."'>".$row['account_name']."</option>";
+                  }
+                ?>
+            </select>
+        </div>      
+        <div class="col-lg-4">
+            <label>Cost Center <span style="color: red;">*</span></label>
+
+            <select id="cost_center_id" name="cost_center_id" class="form-control">
+                <option value=""></option>
+                <?php 
+                    if($_SESSION['domain'] == "VHPH"){
+                        $query = "SELECT * FROM cost_center ORDER BY cost_center_name";
+                    }else{
+                        $query = "SELECT * FROM cost_center WHERE subsidiary_id = '".$_SESSION['subsidiary_id']."' ORDER BY cost_center_name";
+                    }
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['cost_center_name']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <?php 
+            if($_SESSION['domain'] == "VHPH"){
+        ?>
+        <div class="col-lg-4">
+            <label>Subsidiary <span style="color: red;">*</span></label>
+            <select id="subsidiary_id" name="subsidiary_id" class="form-control">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM subsidiary ORDER BY name_subsidiary";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['name_subsidiary']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <?php } else{ echo "<input type='hidden' id='subsidiary_id' name='subsidiary_id' value= '".$_SESSION['subsidiary_id']."' />";  } ?>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Amount Due <span style="color: red;">*</span></label>
+            <input type="number" id="amount_due" name="amount_due" min="0" class="form-control" />
+        </div>
+        <div class="col-lg-4">
+            <label>VAT Amount</label>
+            <input type="number" id="amount_vat" name="amount_vat" min="0" class="form-control" readonly placeholder="Auto Gen" />
+        </div>
+        <div class="col-lg-4">
+            <label>Total Amount</label>
+            <input type="number" id="amount_total" name="amount_total" min="0" class="form-control" readonly placeholder="Auto Gen" />
+        </div>
+        <div class="co-lg-6">
+            <label>Remarks</label>
+            <textarea class="form-control" id="remarks" name="remarks" rows="5"></textarea>
+        </div>
+        <div class="col-lg-4">
+            <label>Received By</label>
+            <select id="received_by_id" name="received_by_id" class="form-control">
+                <option value=""></option>
+                <?php 
+                  $query = "SELECT * FROM emp WHERE active = 'Y' AND (pay_group = 'daily' OR pay_group = 'semi')ORDER BY lname";
+                  $res = $conn->query($query);
+                  while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                    echo "<option value='".$row['id']."'>".$row['lname']. ", " . $row['fname']. " ". $row['mname']."</option>";
+                  }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Approved By</label>
+            <select id="approved_by_id" name="approved_by_id" class="form-control">
+                <option value=""></option>
+                <?php 
+                  $query = "SELECT * FROM emp WHERE active = 'Y' AND post_id IN (SELECT approver_post_id FROM post) ORDER BY lname";
+                  $res = $conn->query($query);
+                  while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                    echo "<option value='".$row['id']."'>".$row['lname']. ", " . $row['fname']. " ". $row['mname']."</option>";
+                  }
+                ?>
+            </select>
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-6">
+            <hr/>
+            <h3>Attached Scanned Files</h3>
+            <input type="button" id="btn_open" name="btn_open" value="Add Files" class="btn btn-success" />
+            <div class="col-lg-12 table-responsive">
+                <table class="table table-striped table-bordered">
+                    <thead style="background-color: #11518c; text-align: center;">
+                        <tr><td style="color:#ffffff; " colspan='2'>FILES</td></tr></thead>
+                    <tbody id="cash_exp_files_div"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-6" id="encoded_by" style="color: green; padding: 10px;"></div>
+        <div class="row"></div>
+    </div>
+    <hr/>
+</form>
+<div class="row">
+    <div id="myModal" class="modal">
+      <!-- Modal content -->
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <form method='post' action='' enctype="multipart/form-data">
+          <input type="hidden" id="cash_exp_id" name="cash_exp_id" />
+          <div class="row">
+            <div class="col-lg-12"><h3 align="center">Upload Files</h3></div>
+            <div class="col-lg-12" align="center">
+              <input type="file" class="btn btn-info" id="select_file" multiple /><br>
+            </div> 
+            <div class="col-lg-12"  align="center"></div>
+            <div id="uploaded_image" class="row mt-5"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+</div>
+<script type="text/javascript">
+    // Get the modal
+    var modal = document.getElementById("myModal");
+    // Get the button that opens the modal
+    var btn = document.getElementById("btn_open");
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+    // When the user clicks on the button, open the modal
+    btn.onclick = function() {
+      modal.style.display = "block";
+      $("#select_file").val("");
+      $("#cash_exp_id").val($("#id").val());
+      $("#uploaded_image").html("");
+    }
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+      modal.style.display = "none";
+    }
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    } 
+</script>

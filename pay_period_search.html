@@ -1,0 +1,44 @@
+<form id="form_search" class="form-horizontal">
+    <div class="input-group">
+      <div class="col-lg-3">
+        <input type="date" id="payroll_date_from_search" name="payroll_date_from_search" class = "form-control" placeholder="Payroll Date From" />		
+      </div>
+      <div class="col-lg-3">
+        <input type="date" id="payroll_date_to_search" name="payroll_date_to_search" class = "form-control" placeholder="Payroll Date To" />		
+      </div>
+      <div class="col-lg-3">
+        <select class="form-control" id="freq_search" name="freq_search">
+          <option value="">- Select Frequency -</option>
+          <option value="1">First of the Month</option>
+          <option value="2">Second of the Month</option>
+          <option value="3">Weekly</option>
+        </select>
+      </div>
+      
+      <div class="col-lg-3">
+        <input type="button" id="btn_search" name="btn_search" class = "btn btn-info" value="Search" />		
+        <input type="button" id="btn_new_search" name="btn_new_search" class = "btn btn-info" value="New" />	
+        <input type="hidden" id="rows" name="rows" value="<?php echo ROWS; ?>"/>
+              <input type="hidden" id="offset" name="offset" value="0"/>
+      </div>
+    </div>
+  </form>
+  <!--- START TABLE --->
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered" >
+          <thead style="background-color: #11518c; text-align: center;">
+             <tr>
+                <th style="color:#ffffff; width: 150px "></th>
+                <th style="color:#ffffff; ">PAYROLL DATE</th>
+                <th style="color:#ffffff; ">FROM</th>
+                <th style="color:#ffffff; ">TO</th>
+                <th style="color:#ffffff; ">W/ SSS</th>
+                <th style="color:#ffffff; ">W/ PHIC</th>
+                <th style="color:#ffffff; ">W/ HDMF</th>
+                <th style="color:#ffffff; ">W/ WTAX</th>
+              </tr>
+          </thead>
+         <tbody id="div_result"></tbody>
+      </table>
+  </div>
+  <!--- END TABLE ---->

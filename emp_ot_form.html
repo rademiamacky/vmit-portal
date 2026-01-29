@@ -1,0 +1,190 @@
+<form id="form_table" role="form">
+    
+    <div class="form-group col-lg-12">
+        <div class="col-lg-12 alert alert-warning">NOTE: 
+            <ul>
+                <li>OT Types are automatically detected. Holidays and Employee Schedules must already be available to tag the appropriate OT Type.</li>
+                <li>OT applications can only be considered approved if both approvers have signed the application. If either one of the approver is missing, the application is considered not approved.</li>
+            </ul></div>
+        <div class="col-lg-12">
+            <span id="message"></span>
+            <input type="button" class="btn btn-flat btn-info" id="btn_new" name="btn_new" value="New"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_add" name="btn_add" value="Add"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_update" name="btn_update" value="Update"/>
+            <input type="button" class="btn btn-flat btn-info" id="btn_delete" name="btn_delete" value="Delete"/>
+        </div>
+    </div>
+    <div class="row">
+        <input type="hidden" id="id" name="id">
+        <div class="col-lg-4">
+            <label>Reference No. <span style="color: red;">*</span></label>
+            <input type="text" id="ref_no" name="ref_no" class="form-control" placeholder ='Auto Generated' readonly />
+        </div>
+        <div class="col-lg-4">
+            <label>Overtime Date<span style="color: red;">*</span></label>
+            <input type="date" id="ot_date" name="ot_date" class="form-control" />
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Employee Name <span style="color: red;">*</span></label>
+            <input type="text" id="emp_lname" name="emp_lname" class="form-control" placeholder ='Enter last name' />
+            <input type="hidden" id="emp_id" name="emp_id" class="form-control" />
+            <span id="emp_list"></span>
+            <input type="hidden" id="ot_type_id" name="ot_type_id" class="form-control" />
+        </div>
+             
+
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>From Time<span style="color: red;">*</span></label>
+            <select class="form-control" id="from_time" name="from_time">
+                <option value=""></option>
+                <option value="07:00">07:00</option>
+                <option value="07:30">07:30</option>
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+                <option value="21:30">21:30</option>
+                <option value="22:00">22:00</option>
+                <option value="22:00">22:30</option>
+                <option value="22:00">23:00</option>
+                <option value="22:00">23:30</option>
+                <option value="22:00">00:00</option>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>To Time<span style="color: red;">*</span></label>
+            <select class="form-control" id="to_time" name="to_time">
+                <option value=""></option>
+                <option value="07:00">07:00</option>
+                <option value="07:30">07:30</option>
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                <option value="21:00">21:00</option>
+                <option value="21:30">21:30</option>
+                <option value="22:00">22:00</option>
+                <option value="22:00">22:30</option>
+                <option value="22:00">23:00</option>
+                <option value="22:00">23:30</option>
+                <option value="22:00">00:00</option>
+            </select>
+            <input type="hidden" id="total_hrs" name="total_hrs" />
+        </div>
+        
+        <div class="row"></div>
+        <div class="col-lg-8">
+            <label>Reason <span style="color: red;">*</span></label>
+            <textarea id="remarks" name="remarks" rows="5" class="form-control"></textarea>
+        </div>
+        <div class="col-lg-12"><hr/><h3>Approval Details</h3></div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Approver #1</label>
+            <select class="form-control" id="approved_by_id" name="approved_by_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp WHERE post_id IN (SELECT DISTINCT approver_post_id FROM post) ORDER BY lname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname']. ", ".$row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Date Approve</label>
+            <input type="date" id="date_app" name="date_app" class="form-control" />
+            <input type="hidden" id="approved" name="approved"  />
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Approver #2</label>
+            <select class="form-control" id="approved_by_id2" name="approved_by_id2">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp WHERE post_id IN (SELECT DISTINCT approver_post_id FROM post) ORDER BY lname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname']. ", ".$row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <label>Date Approve</label>
+            <input type="date" id="date_app2" name="date_app2" class="form-control" />
+            <input type="hidden" id="approved2" name="approved2"  />
+        </div>
+        <div class="col-lg-12"><hr/><h3>Rejection Details</h3></div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Rejected By</label>
+            <select class="form-control" id="reject_by_id" name="reject_by_id">
+                <option value=""></option>
+                <?php 
+                    $query = "SELECT * FROM emp WHERE post_id IN (SELECT DISTINCT approver_post_id FROM post) ORDER BY lname";
+                    $res = $conn->query($query);
+                    while($row = $res->fetch(PDO::FETCH_ASSOC)){
+                        echo "<option value='".$row['id']."'>".$row['lname']. ", ".$row['fname']."</option>";
+                    }
+                ?>
+            </select>
+        </div>
+        <div class="row"></div>
+        <div class="col-lg-4">
+            <label>Reject Reason</label>
+            <textarea id="reject_reason" name="reject_reason" class="form-control"></textarea>
+            <input type="hidden" id="reject" name="reject"  />
+        </div>
+    </div><!-- form-group -->
+    
+    <hr/>
+</form>
